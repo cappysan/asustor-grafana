@@ -1,0 +1,43 @@
+{
+  "general": {
+    "architecture": "any",
+    "conflicts": [],
+    "depends": [],
+    "email": "julien@cappysan.dev",
+    "firmware": "5.0.0",
+    "maintainer": "Cappysan",
+    "name": "Grafana",
+    "package": "cappysan-grafana",
+    "version": "12.3.0-r1",
+    "developer": "Grafana Labs",
+    "website": "https://gitlab.com/cappysan/asustor/grafana"
+  },
+  "register": {
+    "share-folder": [
+      {
+        "name": "Configuration",
+        "description": "Application configuration"
+      }
+    ],
+    "boot-priority": {
+      "start-order": 80,
+      "stop-order": 20
+    },
+    "port": [
+      3000
+    ]
+  },
+  "adm-desktop": {
+    "app": {
+      "port": 3000,
+      "protocol": "http",
+      "type": "custom",
+      "http_port": 3000,
+      "url": "/"
+    },
+    "privilege": {
+      "accessible": "users",
+      "customizable": true
+    }
+  }
+}

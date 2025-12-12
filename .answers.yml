@@ -1,0 +1,33 @@
+---
+# The following file enables recreating a templated output dir by executing:
+#   mk-scaffold clone "https://gitlab.com/cappysan/scaffolds/asustor-template.git" --input-file .answers.yml --output-dir output
+#
+
+answers:
+  # File generated with mk-scaffold:
+  #   cf. nitpick/scaffold-tpl-version-check.toml
+  template_used: "https://gitlab.com/cappysan/scaffolds/asustor-template.git"
+  template_used_version: "1.0.0"
+
+  author: "Julien Lecomte"
+  email: "julien@cappysan.dev"
+  maintainer: "Cappysan"
+  developer: "Unknown"
+
+  project_name: "Grafana"
+  project_slug: "cappysan-grafana"
+  project_description: "Asustor Grafana application"
+
+  project_url: "https://gitlab.com/cappysan/asustor/grafana"
+  documentation_url: ""
+
+  license: "MIT"
+  version: "12.3.0-r1"
+
+  has_pages: False
+  keep_placeholders: False
+
+  # Hidden fields
+  creation_year: "2025"
+  last_update: "2025-12-12 13:39:48"
+  copyright_string: "Cappysan, Julien Lecomte, and contributors"
