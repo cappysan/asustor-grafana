@@ -7,7 +7,7 @@ answers:
   # File generated with mk-scaffold:
   #   cf. nitpick/scaffold-tpl-version-check.toml
   template_used: "https://gitlab.com/cappysan/scaffolds/asustor-template.git"
-  template_used_version: "1.0.0"
+  template_used_version: "1.1.0-r4"
 
   author: "Julien Lecomte"
   email: "julien@cappysan.dev"
@@ -16,18 +16,36 @@ answers:
 
   project_name: "Grafana"
   project_slug: "cappysan-grafana"
-  project_description: "Asustor Grafana application"
-
   project_url: "https://gitlab.com/cappysan/asustor/grafana"
-  documentation_url: ""
+  project_description: "Asustor Grafana application"
+  project_path: "cappysan-grafana"
+  project_wp_url: "https://asustor.cappysan.dev/2026/01/01/grafana/"
 
-  license: "MIT"
-  version: "12.3.0-r1"
+  has_documentation: False
+  documentation_url: "https://example.com"
+  has_documentation_todo: False
+  encryption_key_url: "https://gitlab.com/user.gpg"
 
   has_pages: False
+  has_pages_on_main: False
+  has_releases: False
+  has_changelog: True
+
+  user_name: "admin"
+  is_pipx: False
+  is_single_app: True
+  use_start_stop_daemon: True
+  has_port: True
+  has_adm_desktop: True
+  has_renewal_hook: True
+
+  license: "MIT"
+  version: "12.4.1-r1"
+  version_style: "semver-rev"
+
   keep_placeholders: False
+  copyright_string: "Cappysan, Julien Lecomte, and contributors"
 
   # Hidden fields
   creation_year: "2025"
-  last_update: "2025-12-12 13:39:48"
-  copyright_string: "Cappysan, Julien Lecomte, and contributors"
+  last_update: "2026-03-07 17:07:01"

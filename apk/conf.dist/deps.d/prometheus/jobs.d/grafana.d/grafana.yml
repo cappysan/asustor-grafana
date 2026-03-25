@@ -1,0 +1,5 @@
+---
+- targets:
+    # - "grafana.example.com"
+  labels:
+    app: "grafana"

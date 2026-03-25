@@ -1,0 +1,17 @@
+# Functions
+# =========
+function logger() {
+  echo "${@}" >&2
+  syslog --log 0 --level 0 --user SYSTEM --event "${@}"
+}
+
+
+WHAT=Grafana
+export HOME=/share/Configuration/grafana
+
+# User
+# ====
+APKG_USER=grafana
+APKG_GROUP=root
+
+# vim: ft=sh

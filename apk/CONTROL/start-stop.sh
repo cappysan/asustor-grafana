@@ -1,27 +1,30 @@
 #!/usr/bin/env sh
+# SPDX-License-Identifier: MIT
 #
-APKG_PKG_NAME=cappysan-grafana
-APKG_PKG_SHORT_NAME="${APKG_PKG_NAME#*-}"
-APKG_PKG_DIR=/usr/local/AppCentral/${APKG_PKG_NAME}
+. /usr/local/AppCentral/cappysan-grafana/.env.install
+cd ${APKG_PKG_DIR:-/nonexistent} || exit 1
+. ${APKG_PKG_DIR}/env
 
-cd ${APKG_PKG_DIR} || exit 1
-
-if test -f /share/Configuration/${APKG_PKG_SHORT_NAME}/env; then
-  source /share/Configuration/${APKG_PKG_SHORT_NAME}/env
+export PID_FILE=/var/run/grafana.pid
+if test -f ${HOME}/env; then
+  source ${HOME}/env
 fi
-export HOME=/share/Configuration/${APKG_PKG_SHORT_NAME}
-export PID_FILE=/var/run/${APKG_PKG_SHORT_NAME}.pid
 
-export CONFIG_FILE=${CONFIG_FILE:-/share/Configuration/${APKG_PKG_SHORT_NAME}/grafana.ini}
+export CONFIG_FILE=${CONFIG_FILE:-/share/Configuration/grafana/grafana.ini}
 
 case $1 in
   start)
-    start-stop-daemon -S -b -m -p ${PID_FILE} -c grafana:nogroup -x "./grafana/bin/grafana" -- \
-      server --config ${CONFIG_FILE} --homepath $(pwd)/grafana \
+    logger "[${WHAT}] Starting daemon..."
+    touch "${APKG_PKG_DIR}/active"
+    ./CONTROL/start-hook.sh
+    start-stop-daemon -S -b -m -p ${PID_FILE} -c ${APKG_USER}:nogroup -x "${APKG_PKG_DIR}/bin/grafana" -- \
+      server --config ${CONFIG_FILE} \
        ${CMDLINE_APPEND}
     ;;
 
   stop)
+    logger "[${WHAT}] Stopping daemon..."
+    rm -f "${APKG_PKG_DIR}/active"
     if test -f ${PID_FILE}; then
       start-stop-daemon -K -p ${PID_FILE}
       rm -f ${PID_FILE}
@@ -29,14 +32,14 @@ case $1 in
     ;;
 
   restart)
-    ${0} stop
-    ${0} start
+    ./CONTROL/start-stop.sh stop
+    ./CONTROL/start-stop.sh start
     ;;
 
   *)
     echo "usage: $0 {start|stop|restart}"
     exit 1
     ;;
-
 esac
+
 exit 0

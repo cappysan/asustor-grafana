@@ -4,4 +4,8 @@ Changes relevant to the users of Cappysan's Asustor Grafana APK are documented h
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## 12.4.1-r1 - 2026-03-r25
 
+### Changed
+
+- Initial release.
