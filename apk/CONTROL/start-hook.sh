@@ -29,6 +29,6 @@ chown ${APKG_USER}:${APKG_GROUP} /usr/local/AppCentral/cappysan-grafana/ssl.key
 # ===========
 PATH=$PATH:/usr/builtin/bin/
 PASSWORD=$(openssl rand -base64 14 | base64)
-sed "s/XXXXXXXXXXXXXXXXXXXX/${PASSWORD}/" -i /share/Configuration/grafana/grafana.ini 
+sed "s/XXXXXXXXXXXXXXXXXXXX/${PASSWORD}/" -i /share/Configuration/grafana/grafana.ini
 
 exit 0
