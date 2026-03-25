@@ -40,7 +40,7 @@ answers:
   has_renewal_hook: True
 
   license: "MIT"
-  version: "12.4.1-r1"
+  version: "12.4.1-r0"
   version_style: "semver-rev"
 
   keep_placeholders: False

@@ -8,7 +8,7 @@
     "maintainer": "Cappysan",
     "name": "Grafana",
     "package": "cappysan-grafana",
-    "version": "12.4.1-r8",
+    "version": "12.4.1-r0",
     "developer": "Grafana Labs",
     "website": "https://gitlab.com/cappysan/asustor/grafana"
   },
