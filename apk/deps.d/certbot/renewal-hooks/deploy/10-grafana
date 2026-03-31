@@ -1,12 +1,11 @@
 #!/usr/bin/env sh
 # SPDX-License-Identifier: MIT
 #
-. /usr/local/AppCentral/cappysan-grafana/.env.install
+. /usr/local/AppCentral/cappysan-prometheus/.env.install
 
-# Monitored directly by grafana.ini, but requires to be moved and permissions changed
-# So call `start-hook` and not `start-stop reload`
 if test -f "${APKG_PKG_DIR}/active"; then
-  ${APKG_PKG_DIR}/CONTROL/start-hook.sh
+  export CERTBOT_RELOAD=0
+  ${APKG_PKG_DIR}/CONTROL/start-stop.sh restart
 fi
 
 exit 0
