@@ -1,51 +1,58 @@
+# SPDX-License-Identifier: MIT
+#
 ---
 # The following file enables recreating a templated output dir by executing:
-#   mk-scaffold clone "https://gitlab.com/cappysan/scaffolds/asustor-template.git" --input-file .answers.yml --output-dir output
-#
-
+#   mk-scaffold clone "https://gitlab.com/cappysan/scaffolds/asustor-template" --input-file .answers.yml --output-dir output
 answers:
-  # File generated with mk-scaffold:
-  #   cf. nitpick/scaffold-tpl-version-check.toml
-  template_used: "https://gitlab.com/cappysan/scaffolds/asustor-template.git"
-  template_used_version: "1.1.0-r4"
+  - include: "~/.config/scaffold/answers.yml"
+    optional: True
 
-  author: "Julien Lecomte"
-  email: "julien@cappysan.dev"
-  maintainer: "Cappysan"
-  developer: "Unknown"
+  - author: "Julien Lecomte"
+  - email: "julien@cappysan.dev"
 
-  project_name: "Grafana"
-  project_slug: "cappysan-grafana"
-  project_url: "https://gitlab.com/cappysan/asustor/grafana"
-  project_description: "Asustor Grafana application"
-  project_path: "cappysan-grafana"
-  project_wp_url: "https://asustor.cappysan.dev/2026/01/01/grafana/"
+  - project_name: "cappysan-grafana"
+  - project_slug: "cappysan-grafana"
+  - project_url: "https://gitlab.com/cappysan/asustor/grafana"
+  - project_description: "Grafana is the leading open source visualization and dashboarding platform"
 
-  has_documentation: False
-  documentation_url: "https://example.com"
-  has_documentation_todo: False
-  encryption_key_url: "https://gitlab.com/user.gpg"
+  - has_documentation: False
+  - documentation_url: ""
 
-  has_pages: False
-  has_pages_on_main: False
-  has_releases: False
-  has_changelog: True
+  - has_ci: True
+  - has_pages: False
+  - has_releases: True
 
-  user_name: "admin"
-  is_pipx: False
-  is_single_app: True
-  use_start_stop_daemon: True
-  has_port: True
-  has_adm_desktop: True
-  has_renewal_hook: True
+  - has_precommit: True
+  - has_precommit_codespell: True
+  - has_precommit_nitpick: False
 
-  license: "MIT"
-  version: "12.4.1-r2"
-  version_style: "semver-rev"
+  - license: "MIT"
+  - version: "12.4.1-r2"
+  - version_style: "semver-rev"
+  - copyright_string: "Cappysan, Julien Lecomte, and contributors"
 
-  keep_placeholders: False
-  copyright_string: "Cappysan, Julien Lecomte, and contributors"
+  - keep_placeholders: False
 
-  # Hidden fields
-  creation_year: "2025"
-  last_update: "2026-03-07 17:07:01"
+  - template_url: "https://gitlab.com/cappysan/scaffolds/asustor-template"
+  - template_version: "1.1.0-r4"
+
+  - creation_year: "2025"
+  - last_update: "2026-06-22 08:24:28"
+
+  - maintainer: "Cappysan"
+  - developer: "Cappysan"
+
+  - app_name: "Grafana"
+  - cfg_name: "grafana"
+  - cappysan_name: "cappysan-grafana"
+  - asustor_name: "asustor-grafana"
+
+  - apk_description: ""
+  - has_adm_desktop: True
+
+  # Items without visible questions:
+  - depends: '"python3(>=3.10.0)"'
+  - adm_desktop_customizable: False
+  - boot_priority_start: 70
+  - boot_priority_stop: 30
+  - has_upstream: True

@@ -2,15 +2,34 @@
   "general": {
     "architecture": "x86-64",
     "conflicts": [],
-    "depends": [],
+    "depends": [
+      "python3(>=3.10.0)"
+    ],
     "email": "julien@cappysan.dev",
     "firmware": "5.0.0",
     "maintainer": "Cappysan",
     "name": "Grafana",
     "package": "cappysan-grafana",
     "version": "12.4.1-r2",
-    "developer": "Grafana Labs",
+    "developer": "Cappysan",
     "website": "https://gitlab.com/cappysan/asustor/grafana"
+  },
+  "adm-desktop": {
+    "app": {
+      "type": "internal",
+      "js": [
+        "grafana.js"
+      ],
+      "css": [
+        "grafana.css"
+      ],
+      "module": "AS.ARC.apps.grafana.main",
+      "langTag": "GRAFANA"
+    },
+    "privilege": {
+      "accessible": "administrators",
+      "customizable": false
+    }
   },
   "register": {
     "symbolic-link": {
@@ -31,18 +50,5 @@
     "port": [
       3000
     ]
-  },
-  "adm-desktop": {
-    "app": {
-      "port": 3000,
-      "protocol": "http",
-      "type": "custom",
-      "http_port": 3000,
-      "url": "/"
-    },
-    "privilege": {
-      "accessible": "users",
-      "customizable": true
-    }
   }
 }

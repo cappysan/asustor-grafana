@@ -5,13 +5,12 @@ function logger() {
   syslog --log 0 --level 0 --user SYSTEM --event "${@}"
 }
 
-
 WHAT=Grafana
-export HOME=/share/Configuration/grafana
 
 # User
 # ====
-APKG_USER=grafana
-APKG_GROUP=root
+export APKG_USER=admin
+export APKG_GROUP=root
+export HOME=/share/Configuration/grafana
 
 # vim: ft=sh
