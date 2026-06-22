@@ -10,4 +10,21 @@ if test "x${APKG_PKG_STATUS}" != "xupgrade"; then
   userdel grafana
 fi
 
+# Clean
+# =====
+if test "x${APKG_PKG_STATUS}" != "xupgrade"; then
+  # Remove Apache proxy config (our own deps.d copy; apache start-hook will
+  # then no longer pick it up, and a reload clears it from sites-enabled/available)
+  logger "[${WHAT}] Removing Apache pi-hole configuration..."
+  rm -f /share/Configuration/apache/sites-*/grafana.conf
+  rm -f /share/Configuration/grafana/deps.d/apache/sites-*/grafana.conf
+  /usr/local/AppCentral/cappysan-apache/CONTROL/start-stop.sh reload >/dev/null 2>&1
+
+  # Remove certbot renewal hook
+  logger "[${WHAT}] Removing certbot renewal hook..."
+  rm -f /share/Configuration/certbot/letsencrypt/renewal-hooks/deploy/10-grafana
+  rm -f /share/Configuration/grafana/deps.d/certbot/renewal-hooks/deploy/10-grafana
+fi
+
+# ------------------------------------------------------------------------------
 exit 0
