@@ -265,10 +265,10 @@ Ext.define('AS.ARC.apps.grafana.core', {
             items: [{
                 xtype:      'textarea',
                 itemId:     'grafanaIniEditor',
+                cls:        'grafana-ini-editor',
                 value:      json.grafana_ini || '',
                 grow:       false,
-                border:     false,
-                style:      'font-family: "Lucida Console", "Courier New", monospace; font-size: 12px;'
+                border:     false
             }],
             dockedItems: [{
                 xtype: 'toolbar',
