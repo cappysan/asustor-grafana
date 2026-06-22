@@ -8,7 +8,7 @@
 dynamic = ["dependencies"]
 
 name = "cappysan-grafana"
-version = "12.4.1-r2"
+version = "12.4.1-r15"
 authors = [
   {name = "Julien Lecomte", email = "julien@cappysan.dev"}
 ]
@@ -24,7 +24,7 @@ Homepage = "https://gitlab.com/cappysan/asustor/grafana"
 # Other tools
 # ------------------------------------------------------------------------------
 [tool.bumpversion]
-current_version = "12.4.1-r2"
+current_version = "12.4.1-r15"
 
 parse = """(?x)
   (?P<major>0|[1-9]\\d*)\\.
