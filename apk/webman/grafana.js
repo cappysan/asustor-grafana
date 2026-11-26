@@ -109,6 +109,19 @@ Ext.define('AS.ARC.apps.grafana.core', {
         var fn         = this,
             labelWidth = 160;
 
+        // URL used when no override is set
+        var defaultUrl = (function () {
+            var apacheEnabled = json.apache_proxy_enabled === true || json.apache_proxy_enabled === 'true';
+            if (apacheEnabled) {
+                return 'https://' + (json.apache_fqdn || json.fqdn || json.hostname || 'localhost') + '/';
+            }
+            // Use the protocol and port from grafana.ini (Grafana defaults: http, 3000)
+            var protocol = (json.server_protocol === 'https') ? 'https' : 'http';
+            var port     = json.server_http_port || '3000';
+            var host     = json.gateway_ip || json.hostname || 'localhost';
+            return protocol + '://' + host + ':' + port + '/';
+        })();
+
         cardPanel.add(Ext.create('Ext.panel.Panel', {
             cls:        'as-page-panel app-cappysan-grafana',
             border:     false,
@@ -120,46 +133,25 @@ Ext.define('AS.ARC.apps.grafana.core', {
                 title:    _S('GRAFANA', 'SECTION_LINK'),
                 defaults: { anchor: '100%' },
                 items: [{
-                    xtype:  'fieldcontainer',
-                    layout: 'hbox',
-                    items: [{
-                        xtype:  'displayfield',
-                        itemId: 'grafanaLink',
-                        value:  (function () {
-                            if (json.web_url_override) {
-                                return '<a href="' + json.web_url_override + '" target="_blank">' + _S('GRAFANA', 'LINK_OPEN') + '</a>';
-                            }
-
-                            var apacheEnabled = json.apache_proxy_enabled === true || json.apache_proxy_enabled === 'true';
-
-                            if (apacheEnabled) {
-                                var fqdn = json.apache_fqdn || json.fqdn || json.hostname || 'localhost';
-                                return '<a href="https://' + fqdn + '/" target="_blank">' + _S('GRAFANA', 'LINK_OPEN') + '</a>';
-                            }
-
-                            var port = '3000';
-                            var host = json.gateway_ip || json.hostname || 'localhost';
-
-                            return '<a href="http://' + host + ':' + port + '/" target="_blank">' + _S('GRAFANA', 'LINK_OPEN') + '</a>';
-                        })(),
-                        margin: '0 10 0 0'
-                    }, {
-                        xtype:     'textfield',
-                        itemId:    'grafanaLinkOverride',
-                        emptyText: _S('GRAFANA', 'LINK_OVERRIDE_HINT'),
-                        flex:      1,
-                        value:     json.web_url_override || '',
-                        listeners: {
-                            change: function (field, newVal) {
-                                var linkField = fn.win.down('#grafanaLink');
-                                if (linkField) {
-                                    if (newVal) {
-                                        linkField.setValue('<a href="' + newVal + '" target="_blank">' + _S('GRAFANA', 'LINK_OPEN') + '</a>');
-                                    }
-                                }
+                    xtype:     'textfield',
+                    itemId:    'grafanaLinkOverride',
+                    emptyText: _S('GRAFANA', 'LINK_OVERRIDE_HINT'),
+                    value:     json.web_url_override || '',
+                    listeners: {
+                        change: function (field, newVal) {
+                            var linkField = fn.win.down('#grafanaLink');
+                            if (linkField) {
+                                linkField.setValue('<a href="' + (newVal || defaultUrl) + '" target="_blank">' + _S('GRAFANA', 'LINK_OPEN') + '</a>');
                             }
                         }
-                    }]
+                    }
+                }, {
+                    xtype: 'displayfield',
+                    value: _S('GRAFANA', 'LINK_OVERRIDE_HELP')
+                }, {
+                    xtype:  'displayfield',
+                    itemId: 'grafanaLink',
+                    value:  '<a href="' + (json.web_url_override || defaultUrl) + '" target="_blank">' + _S('GRAFANA', 'LINK_OPEN') + '</a>'
                 }]
             }, {
                 xtype:    'fieldset',
@@ -179,6 +171,15 @@ Ext.define('AS.ARC.apps.grafana.core', {
                     labelWidth: labelWidth,
                     itemId:     'cfgServerHttpAddr',
                     value:      json.server_http_addr || ''
+                }, {
+                    xtype:      'numberfield',
+                    fieldLabel: AS.ARC.util.fontToBold('server.http_port'),
+                    labelWidth: labelWidth,
+                    itemId:     'cfgServerHttpPort',
+                    minValue:   1,
+                    maxValue:   65535,
+                    allowDecimals: false,
+                    value:      json.server_http_port || 3000
                 }, {
                     xtype:      'combobox',
                     fieldLabel: AS.ARC.util.fontToBold('auth.anonymous.enabled'),
@@ -216,6 +217,7 @@ Ext.define('AS.ARC.apps.grafana.core', {
             urlOverride     = fn.win.down('#grafanaLinkOverride'),
             serverProtocol  = fn.win.down('#cfgServerProtocol'),
             serverHttpAddr  = fn.win.down('#cfgServerHttpAddr'),
+            serverHttpPort  = fn.win.down('#cfgServerHttpPort'),
             authAnonEnabled = fn.win.down('#cfgAuthAnonEnabled');
 
         fn.win.el.mask(_S('COMMON', 'APPLYING'));
@@ -226,6 +228,7 @@ Ext.define('AS.ARC.apps.grafana.core', {
                 web_url_override:     urlOverride     ? urlOverride.getValue()     : '',
                 server_protocol:      serverProtocol  ? serverProtocol.getValue()  : '',
                 server_http_addr:     serverHttpAddr  ? serverHttpAddr.getValue()  : '',
+                server_http_port:     serverHttpPort  ? (serverHttpPort.getValue() || 3000) : 3000,
                 auth_anonymous_enabled: authAnonEnabled ? authAnonEnabled.getValue() : ''
             },
             success: function () {

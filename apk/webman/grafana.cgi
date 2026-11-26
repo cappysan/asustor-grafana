@@ -159,6 +159,7 @@ result = {
     'gateway_ip':             gateway_ip,
     'server_protocol':        read_ini_value(ini_path, 'server', 'protocol'),
     'server_http_addr':       read_ini_value(ini_path, 'server', 'http_addr'),
+    'server_http_port':       read_ini_value(ini_path, 'server', 'http_port'),
     'auth_anonymous_enabled': read_ini_value(ini_path, 'auth.anonymous', 'enabled'),
 }
 print(json.dumps(result))
@@ -240,6 +241,7 @@ PYEOF
                 URL_OVERRIDE=$(get_param web_url_override)
                 SERVER_PROTOCOL=$(get_param server_protocol)
                 SERVER_HTTP_ADDR=$(get_param server_http_addr)
+                SERVER_HTTP_PORT=$(get_param server_http_port)
                 AUTH_ANON_ENABLED=$(get_param auth_anonymous_enabled)
 
                 export _ENV_FILE="$ENV_FILE"
@@ -247,6 +249,7 @@ PYEOF
                 export _GRAFANA_INI="$GRAFANA_INI"
                 export _SERVER_PROTOCOL="$SERVER_PROTOCOL"
                 export _SERVER_HTTP_ADDR="$SERVER_HTTP_ADDR"
+                export _SERVER_HTTP_PORT="$SERVER_HTTP_PORT"
                 export _AUTH_ANON_ENABLED="$AUTH_ANON_ENABLED"
 
                 "$PYTHON" - << 'PYEOF'
@@ -293,7 +296,11 @@ ini_path = os.environ.get('_GRAFANA_INI', '')
 ini_updates = {
     ('server',         'protocol'):  os.environ.get('_SERVER_PROTOCOL', ''),
     ('server',         'http_addr'): os.environ.get('_SERVER_HTTP_ADDR', ''),
+    # Port: digits only, Grafana's default is 3000
+    ('server',         'http_port'): os.environ.get('_SERVER_HTTP_PORT', '') if re.match(r'^[0-9]{1,5}$', os.environ.get('_SERVER_HTTP_PORT', '')) else '3000',
     ('auth.anonymous', 'enabled'):   os.environ.get('_AUTH_ANON_ENABLED', 'false'),
+    # Secure cookies only work over HTTPS: follow the protocol
+    ('security',       'cookie_secure'): 'true' if os.environ.get('_SERVER_PROTOCOL', '') == 'https' else 'false',
 }
 
 try:

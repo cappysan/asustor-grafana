@@ -1,11 +1,11 @@
 #!/usr/bin/env sh
 # SPDX-License-Identifier: MIT
 #
-. /usr/local/AppCentral/cappysan-prometheus/.env.install
+. /usr/local/AppCentral/cappysan-grafana/.env.install
 
 if test -f "${APKG_PKG_DIR}/active"; then
   export CERTBOT_RELOAD=0
-  ${APKG_PKG_DIR}/CONTROL/start-stop.sh restart
+  ${APKG_PKG_DIR}/CONTROL/start-stop.sh reload
 fi
 
 exit 0

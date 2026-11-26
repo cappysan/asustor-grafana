@@ -7,7 +7,6 @@ cd ${APKG_PKG_DIR:-/nonexistent} || exit 1
 # Change the permissions before keeping the configuration
 if test "x${APKG_PKG_STATUS}" != "xupgrade"; then
   chown -R admin:root ${APKG_CFG_DIR}
-  userdel grafana
 fi
 
 # Clean
@@ -15,7 +14,7 @@ fi
 if test "x${APKG_PKG_STATUS}" != "xupgrade"; then
   # Remove Apache proxy config (our own deps.d copy; apache start-hook will
   # then no longer pick it up, and a reload clears it from sites-enabled/available)
-  logger "[${WHAT}] Removing Apache pi-hole configuration..."
+  logger "[${WHAT}] Removing Apache grafana configuration..."
   rm -f /share/Configuration/apache/sites-*/grafana.conf
   rm -f /share/Configuration/grafana/deps.d/apache/sites-*/grafana.conf
   /usr/local/AppCentral/cappysan-apache/CONTROL/start-stop.sh reload >/dev/null 2>&1

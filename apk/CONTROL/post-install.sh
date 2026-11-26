@@ -24,13 +24,15 @@ chown -R root:root ${APKG_PKG_DIR}
 
 # Download
 # ========
+# The build number is part of the download URL, cf:
+#   https://grafana.com/grafana/download/<version>?platform=linux&edition=oss
+GRAFANA_BUILD=42849527790
 export APKG_TAR_FILE=/tmp/grafana.tar.xz
-URL="https://dl.grafana.com/grafana/release/12.4.1/grafana_12.4.1_22846628243_linux_amd64.tar.gz"
+URL="https://dl.grafana.com/grafana/release/${APKG_PKG_SHORT_VER}/grafana_${APKG_PKG_SHORT_VER}_${GRAFANA_BUILD}_linux_amd64.tar.gz"
 wget --progress none -O ${APKG_TAR_FILE} "${URL}" || exit 1
 
 # Replace application by new application
-mkdir grafana
-(cd grafana && tar --strip-components=1 -vxf ${APKG_TAR_FILE} -C "${APKG_PKG_DIR}"/ ) || exit 1
+tar --strip-components=1 -vxf ${APKG_TAR_FILE} -C "${APKG_PKG_DIR}"/ || exit 1
 rm -f ${APKG_TAR_FILE}
 
 

@@ -39,8 +39,17 @@ case $1 in
     ./CONTROL/start-stop.sh start
     ;;
 
+  reload)
+    # Grafana reads its certificate at startup, so restart it to apply a
+    # renewed certificate (start-hook.sh refreshes the certificate files).
+    if test -f "${APKG_PKG_DIR}/active"; then
+      logger "[${WHAT}] Reloading daemon..."
+      ./CONTROL/start-stop.sh restart
+    fi
+    ;;
+
   *)
-    echo "usage: $0 {start|stop|restart}"
+    echo "usage: $0 {start|stop|restart|reload}"
     exit 1
     ;;
 esac

@@ -7,13 +7,6 @@ cd ${APKG_PKG_DIR:-/nonexistent} || exit 1
 . ${APKG_PKG_DIR}/env
 
 
-# Dependencies
-# ============
-export DOCKER_RELOAD=${DOCKER_RELOAD:-0}
-export CERTBOT_RELOAD=${CERTBOT_RELOAD:-0}
-/usr/local/AppCentral/cappysan-prometheus/CONTROL/start-stop.sh reload
-
-
 # Certificate
 # ===========
 # Create a chain key just for grafana
@@ -29,6 +22,7 @@ chown ${APKG_USER}:${APKG_GROUP} /usr/local/AppCentral/cappysan-grafana/ssl.key
 # ===========
 PATH=$PATH:/usr/builtin/bin/
 PASSWORD=$(openssl rand -base64 14 | base64)
-sed "s/XXXXXXXXXXXXXXXXXXXX/${PASSWORD}/" -i /share/Configuration/grafana/grafana.ini
+# base64 may contain "/", so use "|" as the sed delimiter
+sed "s|XXXXXXXXXXXXXXXXXXXX|${PASSWORD}|" -i /share/Configuration/grafana/grafana.ini
 
 exit 0
