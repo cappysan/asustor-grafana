@@ -5,8 +5,7 @@
 # Save variables
 APKG_PKG_DIR=/usr/local/AppCentral/${APKG_PKG_NAME}
 APKG_PKG_SHORT_VER="${APKG_PKG_VER%-*}"
-APKG_CFG_DIR=/share/Configuration/grafana
-export APKG_CFG_DIR APKG_PKG_VER APKG_PKG_SHORT_VER
+export APKG_PKG_VER APKG_PKG_SHORT_VER
 env | grep APKG | grep -v APKG_PKG_STATUS \
   | grep -v " " | sort > ${APKG_PKG_DIR}/.env.install
 # ------------------------------------------------------------------------------
@@ -24,30 +23,29 @@ chown -R root:root ${APKG_PKG_DIR}
 
 # Download
 # ========
-# The build number is part of the download URL, cf:
-#   https://grafana.com/grafana/download/<version>?platform=linux&edition=oss
-GRAFANA_BUILD=42849527790
-export APKG_TAR_FILE=/tmp/grafana.tar.xz
-URL="https://dl.grafana.com/grafana/release/${APKG_PKG_SHORT_VER}/grafana_${APKG_PKG_SHORT_VER}_${GRAFANA_BUILD}_linux_amd64.tar.gz"
+# VERSION and BUILD of the Grafana release, cf: version
+. ${APKG_PKG_DIR}/version
+
+# The build of the processor of the NAS
+case "$(uname -m)" in
+  x86_64)  APKG_ARCH=amd64 ;;
+  aarch64) APKG_ARCH=arm64 ;;
+  armv7l)  APKG_ARCH=arm-7 ;;
+  *)
+    logger "[${WHAT}] Error: unsupported processor: $(uname -m)"
+    exit 1
+    ;;
+esac
+export APKG_TAR_FILE=/tmp/grafana.tar.gz
+URL="https://dl.grafana.com/grafana/release/${VERSION}/grafana_${VERSION}_${BUILD}_linux_${APKG_ARCH}.tar.gz"
 wget --progress none -O ${APKG_TAR_FILE} "${URL}" || exit 1
 
 # Replace application by new application
 tar --strip-components=1 -vxf ${APKG_TAR_FILE} -C "${APKG_PKG_DIR}"/ || exit 1
 rm -f ${APKG_TAR_FILE}
 
-
-# Configuration folder
-# ====================
-mkdir -p ${APKG_CFG_DIR}
-chown -R ${APKG_USER}:${APKG_GROUP} ${APKG_CFG_DIR}
-chmod 750 ${APKG_CFG_DIR}
-
-
-# Configuration
-# =============
-# Don't override files that could have been user modified.
-rsync -a --inplace --ignore-existing ${APKG_PKG_DIR}/conf.dist/ ${APKG_CFG_DIR}
-chown -R ${APKG_USER}:${APKG_GROUP} ${APKG_CFG_DIR}
+# The configuration file distributed by Grafana, for reference
+cp -f ${APKG_PKG_DIR}/conf/sample.ini ${APKG_PKG_DIR}/grafana.ini.pkg
 
 logger "[${WHAT}] Application installed."
 

@@ -2,16 +2,6 @@
     font-weight: bold !important;
 }
 
-.grafana-btn-white {
-    background-color: #ffffff !important;
-    background-image: none !important;
-    border-color: #d0d0d0 !important;
-    color: #333333 !important;
-}
-.grafana-btn-white:hover {
-    background-color: #f5f5f5 !important;
-}
-
 .grafana-ini-editor textarea {
     font-family: "Lucida Console", "Courier New", Courier, monospace !important;
     font-size:   13px !important;

@@ -1,6 +1,6 @@
 {
   "general": {
-    "architecture": "x86-64",
+    "architecture": "any",
     "conflicts": [],
     "depends": [
       "python3(>=3.10.0)"
@@ -10,9 +10,9 @@
     "maintainer": "Cappysan",
     "name": "Grafana",
     "package": "cappysan-grafana",
-    "version": "13.3.1-r23",
-    "developer": "Cappysan",
-    "website": "https://gitlab.com/cappysan/asustor/grafana"
+    "version": "13.4.0-r24",
+    "developer": "Grafana Labs",
+    "website": "https://asustor.cappysan.dev"
   },
   "adm-desktop": {
     "app": {
@@ -37,12 +37,6 @@
         "sqlite3"
       ]
     },
-    "share-folder": [
-      {
-        "name": "Configuration",
-        "description": "Application configuration"
-      }
-    ],
     "boot-priority": {
       "start-order": 70,
       "stop-order": 30

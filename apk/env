@@ -11,6 +11,6 @@ WHAT=Grafana
 # ====
 export APKG_USER=admin
 export APKG_GROUP=root
-export HOME=/share/Configuration/grafana
+export HOME=/usr/local/AppCentral/cappysan-grafana
 
 # vim: ft=sh

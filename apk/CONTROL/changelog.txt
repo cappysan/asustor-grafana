@@ -1,2 +1,10 @@
-Grafana, the open source visualization and dashboarding platform, packaged for ASUSTOR NAS.
-Includes a settings interface, optional HTTPS using the NAS certificate, and an optional Apache reverse proxy.
+# Changelog
+
+Changes relevant to the users of Cappysan's Asustor Grafana APK are documented here.
+
+This project adheres to [Semantic Versioning](https://semver.org/).
+
+
+## 13.4.0-r25 - 2026-12-12
+
+- Changelog, and version change

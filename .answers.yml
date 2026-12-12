@@ -27,7 +27,7 @@ answers:
   - has_precommit_nitpick: False
 
   - license: "MIT"
-  - version: "13.3.1-r23"
+  - version: "13.4.0-r24"
   - version_style: "semver-rev"
   - copyright_string: "Cappysan, Julien Lecomte, and contributors"
 
@@ -40,7 +40,7 @@ answers:
   - last_update: "2026-06-22 08:24:28"
 
   - maintainer: "Cappysan"
-  - developer: "Cappysan"
+  - developer: "Grafana Labs"
 
   - app_name: "Grafana"
   - cfg_name: "grafana"
@@ -49,6 +49,7 @@ answers:
 
   - apk_description: ""
   - has_adm_desktop: True
+  - architecture: any
 
   # Items without visible questions:
   - depends: '"python3(>=3.10.0)"'
@@ -56,3 +57,5 @@ answers:
   - boot_priority_start: 70
   - boot_priority_stop: 30
   - has_upstream: True
+  - has_docker: False
+  - port: 3000

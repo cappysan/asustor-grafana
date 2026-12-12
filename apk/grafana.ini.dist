@@ -12,16 +12,16 @@
 #################################### Paths ####################################
 [paths]
 # Path to where grafana can store temp files, sessions, and the sqlite3 db (if that is used)
-data = /share/Configuration/grafana/data
+data = @DATA_DIR@/data
 
 # Temporary files in `data` directory older than given duration will be removed
 ;temp_data_lifetime = 24h
 
 # Directory where grafana can store logs
-logs = /share/Configuration/grafana/logs/
+logs = @DATA_DIR@/logs/
 
 # Directory where grafana will automatically scan and look for plugins
-plugins = /share/Configuration/grafana/plugins
+plugins = @DATA_DIR@/plugins
 
 # Directory where grafana looks for the plugins bundled with the Grafana distribution
 ;bundled_plugins = /var/lib/grafana/plugins-bundled
@@ -574,7 +574,7 @@ cookie_secure = false
 #################################### Users ###############################
 [users]
 # disable user signup / registration
-;allow_sign_up = true
+allow_sign_up = false
 
 # Allow non admin users to create organizations
 ;allow_org_create = true
@@ -1202,7 +1202,7 @@ cookie_secure = false
 ;mode = console file
 
 # Either "debug", "info", "warn", "error". Default is "info"
-;level = info
+level = warn
 
 # optional settings to set different levels for specific loggers. Ex filters = sqlstore:debug
 ;filters =

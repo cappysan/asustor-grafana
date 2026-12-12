@@ -1,0 +1,4 @@
+# Grafana release installed by the package, cf: https://github.com/grafana/grafana/releases
+# The build number is part of the names of the release files.
+VERSION=13.4.0
+BUILD=47910217634
